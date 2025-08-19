@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Panic Button</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 100vh;
+background: #f3f3f3;
+}
+
+
+h1 {
+margin-bottom: 20px;
+}
+
+
+.container {
+display: flex;
+flex-direction: column;
+gap: 15px;
+background: white;
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+
+input[type="text"] {
+padding: 10px;
+border-radius: 8px;
+border: 1px solid #ccc;
+font-size: 16px;
+}
+
+
+button {
+background: red;
+color: white;
+font-size: 20px;
+padding: 15px 25px;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-weight: bold;
+transition: 0.3s;
+}
+
+
+button:hover {
+background: darkred;
+}
+</style>
+</head>
+<body>
+<h1>Panic Button</h1>
+<div class="container">
+<input type="text" id="position" placeholder="Entrez votre position (ex: Salle 2)">
+<button onclick="sendPanic()">🚨 PANIC 🚨</button>
+</div>
+
+
+<script>
+async function sendPanic() {
+const position = document.getElementById("position").value || "Position non précisée";
+const webhookURL = "https://discord.com/api/webhooks/1407416583650807878/h7m3nCe_MDwyOoUYkYk-zVbKXGqa1Yni4b9GAwBfY4b9ExKIxQImhmJfvphiZ0Edy4Cu"; // 🔴 Mets ici ton webhook Discord
+
+
+const message = {
+content: `🚨 **PANIC BUTTON ACTIVÉ !**\n📍 Position: ${position}`
+};
+
+
+try {
+const response = await fetch(webhookURL, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(message)
+});
+
+
+if (response.ok) {
+alert("✅ Message envoyé sur Discord !");
+} else {
+alert("❌ Erreur : " + response.statusText);
+}
+} catch (error) {
+alert("❌ Erreur lors de l'envoi au webhook.");
+console.error(error);
+}
+}
+</script>
